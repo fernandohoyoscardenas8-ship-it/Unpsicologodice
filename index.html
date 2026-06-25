@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Psicología Integral | Bienestar y Salud Mental</title>
+    <style>
+        :root {
+            --primary: #5a8a8a;
+            --secondary: #f4f7f6;
+            --text: #333;
+            --accent: #d4a373;
+            --white: #ffffff;
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; line-height: 1.6; color: var(--text); background: var(--secondary); }
+        
+        header { background: var(--white); padding: 1rem 5%; display: flex; justify-content: space-between; align-items: center; box-shadow: 0 2px 5px rgba(0,0,0,0.1); }
+        nav a { margin-left: 1rem; text-decoration: none; color: var(--primary); font-weight: bold; }
+
+        section { padding: 4rem 5%; }
+        .hero { text-align: center; background: var(--primary); color: var(--white); padding: 5rem 5%; }
+        
+        .container { max-width: 1000px; margin: auto; }
+        .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 2rem; margin-top: 2rem; }
+        .card { background: var(--white); padding: 1.5rem; border-radius: 8px; box-shadow: 0 4px 6px rgba(0,0,0,0.05); }
+
+        form { background: var(--white); padding: 2rem; border-radius: 8px; }
+        input, textarea, select { width: 100%; padding: 0.8rem; margin: 0.5rem 0; border: 1px solid #ccc; border-radius: 4px; }
+        button { background: var(--primary); color: var(--white); padding: 1rem 2rem; border: none; border-radius: 4px; cursor: pointer; width: 100%; font-size: 1rem; }
+        
+        footer { text-align: center; padding: 2rem; background: #333; color: var(--white); }
+        
+        .error { color: red; font-size: 0.8rem; display: none; }
+    </style>
+</head>
+<body>
+
+<header>
+    <h1>HUMANAMENTE</h1>
+    <nav>
+        <a href="#inicio">Inicio</a>
+        <a href="#servicios">Servicios</a>
+        <a href="#contacto">Contacto</a>
+    </nav>
+</header>
+
+<section id="inicio" class="hero">
+    <h2>Tu espacio de bienestar mental</h2>
+    <p>Acompañamiento profesional para retomar el control de tu vida.</p>
+</section>
+
+<section id="servicios">
+    <h2>Nuestros Servicios</h2>
+    <div class="grid">
+        <div class="card"><h3>Terapia Individual</h3><p>$80.000 - Sesión 50min</p></div>
+        <div class="card"><h3>Terapia de Pareja</h3><p>$120.000 - Sesión 60min</p></div>
+        <div class="card"><h3>Gestión de Ansiedad</h3><p>$70.000 - Sesión 50min</p></div>
+    </div>
+</section>
+
+<section id="agenda">
+    <h2>Agendar Cita</h2>
+    <div class="card">
+        <label>Selecciona fecha:</label>
+        <input type="date" id="fechaCita" min="">
+        <label>Selecciona hora:</label>
+        <select id="horaCita">
+            <option value="09:00">09:00 AM</option>
+            <option value="11:00">11:00 AM</option>
+            <option value="15:00">03:00 PM</option>
+        </select>
+        <button onclick="agendar()">Confirmar Reserva</button>
+    </div>
+</section>
+
+<section id="contacto">
+    <h2>Contacto</h2>
+    <form id="contactForm">
+        <input type="text" id="nombre" placeholder="Nombre completo" required>
+        <input type="email" id="email" placeholder="Correo electrónico" required>
+        <textarea id="mensaje" placeholder="¿En qué podemos ayudarte?" required></textarea>
+        <button type="submit">Enviar Mensaje</button>
+        <p id="msgResponse"></p>
+    </form>
+</section>
+
+<footer>
+    <p>&copy; 2026 Psicología Integral. Todos los derechos reservados.</p>
+</footer>
+
+<script>
+    // Configurar fecha mínima
+    document.getElementById('fechaCita').min = new Date().toISOString().split("T")[0];
+
+    // Lógica formulario
+    document.getElementById('contactForm').addEventListener('submit', function(e) {
+        e.preventDefault();
+        const nombre = document.getElementById('nombre').value;
+        if(nombre.length < 3) {
+            alert("Por favor ingresa un nombre válido.");
+            return;
+        }
+        document.getElementById('msgResponse').innerText = "¡Gracias! Nos pondremos en contacto pronto.";
+        this.reset();
+    });
+
+    // Lógica reserva
+    function agendar() {
+        const fecha = document.getElementById('fechaCita').value;
+        if(!fecha) {
+            alert("Por favor selecciona una fecha.");
+            return;
+        }
+        alert("Cita reservada con éxito para el día " + fecha);
+    }
+</script>
+
+<script type="module" src="https://cdn.landbot.io/landbot-3/landbot-3.0.0.mjs"></script>
+<script type="module">
+  var myLandbot = new Landbot.Livechat({
+    configUrl: 'https://storage.googleapis.com/landbot.online/v3/H-3467936-A90ZVNFLVGIMGWFY/index.json',
+  });
+</script>
+</body>
+
+</html>
